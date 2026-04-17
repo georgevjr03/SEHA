@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · Data Analyst · SEHA Abu Dhabi · 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@400;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0B6E6E;
+    --teal-light: #E6F4F4;
+    --teal-mid: #1A9696;
+    --teal-dark: #084F4F;
+    --accent: #2EB8B8;
+    --bg: #F4F9F9;
+    --surface: #FFFFFF;
+    --surface2: #EEF6F6;
+    --border: #C8E0E0;
+    --text: #1A2A2A;
+    --text-dim: #4A6060;
+    --text-lighter: #7A9090;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Google Sans', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.6; }
+
+  .cursor-dot { width: 8px; height: 8px; background: var(--teal); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.1s; mix-blend-mode: multiply; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-g { width: 32px; height: 32px; background: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: white; }
+  .nav-name { font-family: 'Google Sans Display', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a { padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; transition: all 0.2s; }
+  .nav-links a:hover { background: var(--teal-light); color: var(--teal); }
+
+  .hero { min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; max-width: 1140px; margin: 0 auto; padding: 80px 40px; gap: 60px; align-items: center; }
+  .hero-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--teal-light); color: var(--teal); font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; margin-bottom: 28px; letter-spacing: 0.02em; }
+  .hero-chip::before { content: '◉'; font-size: 8px; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  h1 { font-family: 'Google Sans Display', sans-serif; font-size: clamp(40px, 5vw, 62px); font-weight: 700; color: var(--text); line-height: 1.08; margin-bottom: 20px; letter-spacing: -0.02em; }
+  h1 .highlight { color: var(--teal); }
+  .hero-desc { font-size: 16px; color: var(--text-dim); line-height: 1.75; margin-bottom: 36px; max-width: 480px; }
+  .hero-desc strong { color: var(--text); font-weight: 500; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-filled { background: var(--teal); color: white; padding: 12px 24px; border-radius: 24px; font-size: 14px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; box-shadow: 0 2px 6px rgba(11,110,110,0.3); }
+  .btn-filled:hover { background: var(--teal-dark); box-shadow: 0 4px 12px rgba(11,110,110,0.4); transform: translateY(-1px); }
+  .btn-outlined { background: transparent; color: var(--teal); padding: 11px 24px; border-radius: 24px; border: 1.5px solid var(--teal); font-size: 14px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+  .btn-outlined:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+  .hero-right { display: flex; flex-direction: column; gap: 16px; }
+  .terminal-card { background: #0D1117; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+  .terminal-bar { background: #161B22; padding: 10px 16px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; } .dot-y { background: #FFBD2E; } .dot-g { background: #28C840; }
+  .terminal-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6E7681; margin-left: 8px; }
+  .terminal-body { padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.9; }
+  .t-comment { color: #6E7681; } .t-key { color: #7EE787; } .t-val { color: #79C0FF; } .t-str { color: #A5D6FF; } .t-num { color: #F8CC72; } .t-bool { color: #FF7B72; }
+
+  .stat-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; transition: all 0.2s; }
+  .stat-chip:hover { border-color: var(--teal); box-shadow: 0 2px 8px rgba(11,110,110,0.1); }
+  .chip-num { font-family: 'Google Sans Display', sans-serif; font-size: 28px; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 4px; }
+  .chip-label { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+
+  .section { max-width: 1140px; margin: 0 auto; padding: 80px 40px; }
+  .section-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+  h2 { font-family: 'Google Sans Display', sans-serif; font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; color: var(--text); line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.015em; }
+  h2 em { font-style: normal; color: var(--teal); }
+  .section-desc { color: var(--text-dim); font-size: 15px; line-height: 1.7; max-width: 600px; margin-bottom: 48px; }
+
+  .match-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 60px; }
+  .match-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; transition: all 0.25s; position: relative; overflow: hidden; }
+  .match-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .match-card.teal::before { background: var(--teal); }
+  .match-card.teal2::before { background: var(--accent); }
+  .match-card.gold::before { background: #D4A017; }
+  .match-card.green::before { background: #2A9D5C; }
+  .match-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .match-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+  .match-card.teal .match-tag, .match-card.teal2 .match-tag { color: var(--teal); }
+  .match-card.gold .match-tag { color: #8a6500; }
+  .match-card.green .match-tag { color: #1e7043; }
+  .match-title { font-weight: 600; font-size: 16px; color: var(--text); margin-bottom: 8px; }
+  .match-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; }
+  .match-desc strong { color: var(--text); font-weight: 500; }
+
+  .timeline { position: relative; margin-top: 8px; }
+  .timeline::before { content: ''; position: absolute; left: 16px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--teal), var(--border)); }
+  .tl-item { display: grid; grid-template-columns: 48px 1fr; gap: 20px; margin-bottom: 36px; }
+  .tl-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .tl-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--teal); background: var(--surface); flex-shrink: 0; z-index: 1; }
+  .tl-dot.filled { background: var(--teal); }
+  .tl-content { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; transition: border-color 0.2s; }
+  .tl-content:hover { border-color: var(--teal); }
+  .tl-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; flex-wrap: wrap; gap: 8px; }
+  .tl-role { font-weight: 600; font-size: 15.5px; color: var(--text); }
+  .tl-period { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-lighter); white-space: nowrap; }
+  .tl-org { font-size: 13px; color: var(--teal); margin-bottom: 12px; font-weight: 500; }
+  .tl-type { display: inline-block; background: var(--teal-light); color: var(--teal); font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; letter-spacing: 0.03em; }
+  .tl-bullets { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .tl-bullets li { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; padding-left: 16px; position: relative; }
+  .tl-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 11px; top: 2px; }
+  .tl-bullets li strong { color: var(--text); font-weight: 500; }
+
+  .skills-section { background: var(--surface2); padding: 80px 0; }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; transition: all 0.2s; }
+  .skill-card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(11,110,110,0.08); }
+  .skill-card-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .skill-card-name { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 8px; }
+  .skill-card-items { font-size: 12.5px; color: var(--text-dim); line-height: 1.65; }
+
+  .cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .cred-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; transition: all 0.2s; }
+  .cred-card:hover { border-color: var(--teal); box-shadow: 0 4px 16px rgba(11,110,110,0.08); }
+  .cred-card.featured { border-color: var(--teal); background: var(--teal-light); }
+  .cred-inst { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .cred-name { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 6px; }
+  .cred-year { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+  .dark-section { background: #0D1117; padding: 80px 0; }
+  .dark-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .dark-card { border: 1px solid #30363D; border-radius: 12px; padding: 28px; transition: border-color 0.2s; }
+  .dark-card:hover { border-color: #2EB8B8; }
+  .dark-num { font-family: 'Google Sans Display', sans-serif; font-size: 48px; font-weight: 700; color: #2EB8B8; line-height: 1; margin-bottom: 8px; }
+  .dark-title { font-size: 14px; font-weight: 600; color: #E6EDF3; margin-bottom: 10px; }
+  .dark-desc { font-size: 13px; color: #8B949E; line-height: 1.65; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .why-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; transition: all 0.2s; }
+  .why-card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(11,110,110,0.08); }
+  .why-icon { font-size: 28px; margin-bottom: 12px; }
+  .why-title { font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 8px; }
+  .why-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.65; }
+
+  .contact-section { padding: 80px 0; }
+  .contact-row { display: flex; gap: 48px; flex-wrap: wrap; margin-top: 48px; }
+  .contact-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-lighter); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .contact-val { font-size: 16px; font-weight: 500; color: var(--text); }
+  .contact-val a { color: var(--teal); text-decoration: none; }
+  .contact-val a:hover { text-decoration: underline; }
+
+  footer { background: var(--surface2); border-top: 1px solid var(--border); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+  footer p { font-size: 13px; color: var(--text-lighter); }
+  .t-dots { display: flex; gap: 8px; }
+  .t-dot { width: 12px; height: 12px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="cursor-dot" id="cd"></div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-g">GV</div>
+    <span class="nav-name">George Varughese</span>
+  </div>
+  <div class="nav-links">
+    <a href="#match">Role Fit</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#credentials">Credentials</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-chip">Applying for Data Analyst · SEHA Abu Dhabi</div>
+    <h1>Built for<br><span class="highlight">SEHA's</span><br>Data Mandate.</h1>
+    <p class="hero-desc">
+      I design Power BI dashboards, build HR data pipelines, and deliver analytical insights for government-sector clients across the UAE — with zero-downtime data accuracy and a 7× pipeline improvement on record.
+      <strong>UAE-based. Government experience. Oxford ML. McKinsey Forward.</strong>
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:georgevjr03@gmail.com" class="btn-filled">↗ Get in touch</a>
+      <a href="https://github.com/georgevjr03" target="_blank" class="btn-outlined">GitHub</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="terminal-card">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span class="terminal-title">candidate_profile.json</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-comment">// George Varughese — Data Analyst Application · SEHA</div>
+        <div><span class="t-key">"role_target"</span>: <span class="t-str">"Data Analyst · HR & Recruitment · SEHA Abu Dhabi"</span>,</div>
+        <div><span class="t-key">"location"</span>: <span class="t-str">"Dubai, UAE → Available Abu Dhabi Immediately"</span>,</div>
+        <div><span class="t-key">"degree"</span>: <span class="t-str">"B.Tech CSE · IIIT Kottayam"</span>,</div>
+        <div><span class="t-key">"power_bi"</span>: <span class="t-str">"Active production dashboards · Gov't APIs"</span>,</div>
+        <div><span class="t-key">"data_error_reduction"</span>: <span class="t-str">"15% → under 2% (7× improvement)"</span>,</div>
+        <div><span class="t-key">"pipeline_efficiency_gain"</span>: <span class="t-num">7</span>,</div>
+        <div><span class="t-key">"zero_downtime_delivery"</span>: <span class="t-bool">true</span>,</div>
+        <div><span class="t-key">"mckinsey_forward"</span>: <span class="t-bool">true</span>,</div>
+        <div><span class="t-key">"oxford_ml_school"</span>: <span class="t-bool">true</span>,</div>
+        <div><span class="t-key">"available"</span>: <span class="t-str">"Immediately"</span></div>
+      </div>
+    </div>
+
+    <div class="stat-chips">
+      <div class="stat-chip"><div class="chip-num">7×</div><div class="chip-label">HR data pipeline efficiency gain</div></div>
+      <div class="stat-chip"><div class="chip-num">&lt;2%</div><div class="chip-label">Data error rate achieved (from 15%)</div></div>
+      <div class="stat-chip"><div class="chip-num">500+</div><div class="chip-label">Live HR records — zero service disruption</div></div>
+      <div class="stat-chip"><div class="chip-num">2</div><div class="chip-label">Simultaneous govt. systems · UAE & KSA</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE FIT -->
+<div id="match" style="background: var(--surface2); padding: 80px 0;">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="section-eyebrow">Responsibilities Alignment</div>
+    <h2>Every SEHA Requirement.<br><em>Already My Day Job.</em></h2>
+    <p class="section-desc">The Data Analyst role at SEHA has clear technical and analytical requirements. Here is exactly where my current work maps — demonstrably, not aspirationally.</p>
+
+    <div class="match-grid">
+      <div class="match-card teal">
+        <div class="match-tag">Responsibility 1 · Power BI Dashboards</div>
+        <div class="match-title">Designing & maintaining HR dashboards</div>
+        <div class="match-desc">I build and maintain <strong>live Power BI dashboards</strong> integrating UAE and Saudi government HR APIs — including the Saudi Muqeem database — for government-sector clients at Reach Group. Active, production dashboards. Every day.</div>
+      </div>
+      <div class="match-card teal2">
+        <div class="match-tag">Responsibility 2 · Multi-Source Data Consolidation</div>
+        <div class="match-title">Oracle Cloud, ATS, Excel, HR systems</div>
+        <div class="match-desc">Both current roles require me to <strong>consolidate data from multiple sources</strong> — government APIs, HR databases, Excel exports — and maintain accuracy and consistency across all reporting layers. I've integrated Oracle-equivalent government HR platforms and ATS-type systems directly.</div>
+      </div>
+      <div class="match-card gold">
+        <div class="match-tag">Responsibility 3 · Data Accuracy & Integrity</div>
+        <div class="match-title">Cleaning, validating, ensuring consistency</div>
+        <div class="match-desc">When a live HR system had a <strong>15% data error rate</strong> with 500+ employee records at risk, I diagnosed the root cause, rebuilt the pipeline, and reduced the error rate to <strong>under 2% in 6 weeks — zero downtime</strong>. That is the data integrity standard I hold in production.</div>
+      </div>
+      <div class="match-card green">
+        <div class="match-tag">Responsibility 4 · Stakeholder Reporting</div>
+        <div class="match-title">Presenting insights to senior management</div>
+        <div class="match-desc">Both current roles require direct <strong>executive reporting to senior non-technical government stakeholders</strong>. I translate complex data findings into clear, actionable recommendations — monthly reports, ad-hoc analyses, and dashboard walkthroughs for non-technical decision-makers.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UAE / HEALTHCARE ADVANTAGE -->
+<div class="dark-section">
+  <div class="section">
+    <div class="section-eyebrow" style="color:#2EB8B8;">UAE & Healthcare Sector Advantage</div>
+    <h2 style="color:#E6EDF3;">A Candidate Who Already<br><em style="color:#2EB8B8;">Operates at SEHA's Standard</em></h2>
+    <p class="section-desc" style="color:#8B949E;">Supporting government clients across the UAE with live HR data pipelines, real-time dashboards, and zero-error accuracy is SEHA's analytical model. I already live that model.</p>
+
+    <div class="dark-grid">
+      <div class="dark-card">
+        <div class="dark-num">2</div>
+        <div class="dark-title">Countries · Simultaneously</div>
+        <div class="dark-desc">Maintaining live HR data systems in the UAE and Saudi Arabia simultaneously — across different regulatory environments, HR systems, and data standards — right now.</div>
+      </div>
+      <div class="dark-card">
+        <div class="dark-num">7×</div>
+        <div class="dark-title">Pipeline Efficiency Demonstrated</div>
+        <div class="dark-desc">Built Python and SQL automation that reduced HR data pipeline overhead by 7× and operational resolution time by 40% for a UAE government enterprise client. Automation is not aspirational — it is delivered.</div>
+      </div>
+      <div class="dark-card">
+        <div class="dark-num">0</div>
+        <div class="dark-title">Data Disruptions Delivered</div>
+        <div class="dark-desc">Zero-downtime remediation of a live HR system failure — restored 500+ employee records to full accuracy while maintaining active production use throughout. The reliability standard SEHA's HR infrastructure demands.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section" id="experience">
+  <div class="section-eyebrow">Professional Experience</div>
+  <h2>The Work That Built<br><em>a SEHA Data Analyst-Ready Profile</em></h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot filled"></div></div>
+      <div class="tl-content">
+        <div class="tl-header">
+          <span class="tl-role">Data Analyst & IT Systems Engineer <span class="tl-type">Full-Time</span></span>
+          <span class="tl-period">May 2025 – Present</span>
+        </div>
+        <div class="tl-org">Reach Group · Dubai, UAE</div>
+        <ul class="tl-bullets">
+          <li>Design and maintain <strong>Power BI dashboards</strong> integrating government HR APIs (Saudi Muqeem database) — enabling real-time HR and workforce visibility for UAE government-sector clients.</li>
+          <li>Build and maintain <strong>server-side data pipelines</strong> connecting government HR platforms to internal systems — data transformation, validation, error handling, and multi-source consolidation across live production environments.</li>
+          <li>Administer SQL databases (MySQL, MSSQL, PostgreSQL) supporting <strong>500+ active HR records</strong>; enforce data accuracy, schema integrity, and validation logic for production workloads.</li>
+          <li>Automate routine reporting and pipeline workflows using <strong>Python and SQL scripting</strong> — reducing pipeline overhead by 7× and resolution time by 40%.</li>
+          <li>Translate complex data findings into <strong>executive-ready recommendations</strong> for senior government stakeholders — monthly reports, ad-hoc analysis, and dashboard presentations for non-technical decision-makers.</li>
+          <li>Produce full technical documentation: SOPs, data-flow diagrams, incident logs, and handover materials.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot filled"></div></div>
+      <div class="tl-content">
+        <div class="tl-header">
+          <span class="tl-role">Data & Systems Analyst — Sole Technical Lead <span class="tl-type">Full-Time</span></span>
+          <span class="tl-period">Oct 2025 – Present</span>
+        </div>
+        <div class="tl-org">Emdad Human Resources Company (Outsourced) · Riyadh, KSA (Remote)</div>
+        <ul class="tl-bullets">
+          <li>Sole analyst on a <strong>live HR system failure</strong>: government API integration serving 500+ employee records had a 15% data error rate — no documentation, no handover, active production use. Required immediate diagnosis and full remediation.</li>
+          <li>Conducted full root-cause analysis identifying three categories of <strong>data transformation and integrity errors</strong> in the HR ingestion pipeline — rebuilt validation and processing logic from scratch.</li>
+          <li>Reduced data error rate from <strong>15% to under 2% (7× improvement)</strong> in six weeks, maintaining zero downtime throughout — restoring full HR data accuracy for the live operational system.</li>
+          <li>Produced comprehensive documentation: incident report, <strong>root-cause analysis</strong>, data pipeline SOPs, system architecture notes, and handover materials.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-header">
+          <span class="tl-role">Technical Support Developer (Data & AI Systems) <span class="tl-type">Intern</span></span>
+          <span class="tl-period">Aug 2023 – Jun 2024</span>
+        </div>
+        <div class="tl-org">Maura · MIT-Founded AI Startup · San Francisco, USA (Remote)</div>
+        <ul class="tl-bullets">
+          <li>Built <strong>production data pipelines and ML systems</strong> from first principles — no existing codebase — under full technical ownership inside a US-culture, MIT-heritage startup.</li>
+          <li>Coordinated data workflows with international clients across UAE, Sweden, and USA — systematic methodology, clear data records, cross-timezone delivery.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="skills-section">
+  <div class="section" id="skills">
+    <div class="section-eyebrow">Technical Arsenal</div>
+    <h2>Skills Mapped to<br><em>Every SEHA Qualification</em></h2>
+
+    <div class="skills-grid" style="margin-top:40px;">
+      <div class="skill-card">
+        <div class="skill-card-tag">Primary · Required</div>
+        <div class="skill-card-name">Power BI</div>
+        <div class="skill-card-items">Dashboard design · DAX formulas · Data modelling · Government API integration · Automated refresh · Executive-level reporting visualisation</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Primary · Required</div>
+        <div class="skill-card-name">Microsoft Excel Advanced</div>
+        <div class="skill-card-items">Pivot Tables · VLOOKUP/XLOOKUP · Power Query · Advanced formulas · Data cleaning · Multi-source consolidation · Automated reporting</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Primary · Required</div>
+        <div class="skill-card-name">SQL & Databases</div>
+        <div class="skill-card-items">MySQL · PostgreSQL · MSSQL · SQLite · Schema design · Query writing · Data validation · ETL pipelines · 500+ live record administration</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Required · Integration</div>
+        <div class="skill-card-name">HR Systems & Data Sources</div>
+        <div class="skill-card-items">Oracle Cloud HR (concepts & integration) · Government HR APIs · ATS data consolidation · Multi-source accuracy enforcement · API data transformation</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Required · Analysis</div>
+        <div class="skill-card-name">HR & Recruitment Analytics</div>
+        <div class="skill-card-items">Time-to-hire · Source effectiveness · Pipeline status · Workforce trends · Cohort analysis · Recruitment funnel metrics · Monthly & ad-hoc reporting</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-tag">Required · Communication</div>
+        <div class="skill-card-name">Stakeholder Reporting & Presentation</div>
+        <div class="skill-card-items">Executive-level data presentation · Technical-to-non-technical translation · Cross-cultural UAE/KSA stakeholder management · SOPs · Incident reports · Root-cause analysis documentation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CREDENTIALS -->
+<div class="section" id="credentials">
+  <div class="section-eyebrow">Education & Selective Credentials</div>
+  <h2>Selected by Institutions<br><em>That Define Analytical Excellence</em></h2>
+
+  <div class="cred-grid">
+    <div class="cred-card featured">
+      <div class="cred-inst">McKinsey & Company</div>
+      <div class="cred-name">McKinsey Forward Programme — Globally Selected</div>
+      <div class="cred-year">Chosen from global applicants · Analytical excellence, structured problem-solving & decision frameworks</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">University of Oxford · OxML</div>
+      <div class="cred-name">ML Summer School 2025 — Accepted Delegate</div>
+      <div class="cred-year">Generative AI · Applied Machine Learning · Data-Driven Decision Making</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">Harvard University · HPAIR</div>
+      <div class="cred-name">Harvard Conference 2025 — Selected Delegate</div>
+      <div class="cred-year">Global Tech & Industry Leadership · Selected from thousands of global applicants</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">Amazon Web Services</div>
+      <div class="cred-name">AWS Certified Cloud Practitioner</div>
+      <div class="cred-year">Active · Cloud data infrastructure, services & analytics architecture</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">IIIT Kottayam</div>
+      <div class="cred-name">B.Tech · Computer Science & Engineering</div>
+      <div class="cred-year">2021–2025 · Statistics · Databases · Machine Learning · Systems Design · Algorithms</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">National Centre for Mathematics</div>
+      <div class="cred-name">Advanced Mathematics Programme</div>
+      <div class="cred-year">2024 · Selected alongside PhD-level peers globally · Quantitative foundations</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">ICTS · Tata Institute</div>
+      <div class="cred-name">Quantitative Analytics Workshop</div>
+      <div class="cred-year">2024 · Advanced quantitative and analytical reasoning</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">Meta</div>
+      <div class="cred-name">Meta Developer Certification</div>
+      <div class="cred-year">Professional-grade software and data engineering standards</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-inst">MIT-Founded Startup — Maura</div>
+      <div class="cred-name">US Engineering Culture · Full Data Ownership</div>
+      <div class="cred-year">2023–2024 · Production data systems · US-headquartered leadership · Cross-timezone delivery</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY SEHA -->
+<div style="background: var(--surface2); padding: 72px 0;">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="section-eyebrow">Values & Mission Fit</div>
+    <h2>Why SEHA, Why HR Analytics,<br><em>Why Abu Dhabi's Healthcare Mission.</em></h2>
+    <p class="section-desc">SEHA is not just the UAE's largest healthcare network — it is the institution responsible for delivering public healthcare to millions across Abu Dhabi. The HR analytics function here is not administrative overhead. It is the data infrastructure that supports the clinical talent that delivers world-class patient care. That is what makes this role meaningful.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🏥</div>
+        <div class="why-title">Data That Has Real Human Impact</div>
+        <div class="why-desc">SEHA's workforce analytics directly affects its ability to recruit, retain, and deploy the clinical staff who serve patients. When time-to-hire metrics are accurate and sourcing efficiency is optimised, that translates to better healthcare delivery. I want to do analytical work where the downstream impact matters.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🇦🇪</div>
+        <div class="why-title">UAE Government Sector: Already My Domain</div>
+        <div class="why-desc">I currently support UAE government-sector clients daily — building HR data pipelines, managing 500+ live records, and reporting to senior government stakeholders. SEHA's Abu Dhabi operations are exactly the regulatory environment, data culture, and stakeholder profile I already operate within.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📊</div>
+        <div class="why-title">Mayo Clinic Partnership: International Standards</div>
+        <div class="why-desc">SEHA's partnership with the Mayo Clinic and commitment to internationally comparable healthcare signals something important: this is an organisation that holds its systems — including its data systems — to global standards. That is the bar I hold myself to, and it is reflected in how I build and maintain analytical infrastructure.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section">
+  <div class="section">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2>Ready to Deliver HR Analytics<br><em>at SEHA's Scale and Standard.</em></h2>
+    <div class="contact-row">
+      <div class="contact-item">
+        <div class="contact-lbl">Email</div>
+        <div class="contact-val"><a href="mailto:georgevjr03@gmail.com">georgevjr03@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">Phone</div>
+        <div class="contact-val">+971 50 938 2514</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">Current Location</div>
+        <div class="contact-val">Dubai, UAE · Valid Residency Visa · Abu Dhabi Available Immediately</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-lbl">GitHub</div>
+        <div class="contact-val"><a href="https://github.com/georgevjr03" target="_blank">github.com/georgevjr03</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese · Data Analyst Application · SEHA Abu Dhabi · April 2026</p>
+  <div class="t-dots">
+    <div class="t-dot" style="background:#0B6E6E;"></div>
+    <div class="t-dot" style="background:#1A9696;"></div>
+    <div class="t-dot" style="background:#2EB8B8;"></div>
+    <div class="t-dot" style="background:#E6F4F4; border: 1px solid #0B6E6E;"></div>
+  </div>
+</footer>
+
+<script>
+  const cd = document.getElementById('cd');
+  document.addEventListener('mousemove', e => {
+    cd.style.left = (e.clientX - 4) + 'px';
+    cd.style.top  = (e.clientY - 4) + 'px';
+  });
+</script>
+</body>
+</html>
